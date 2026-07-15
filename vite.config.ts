@@ -11,4 +11,29 @@ export default defineConfig({
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: {
+      '/timu': {
+        target: 'http://localhost:5174',
+        changeOrigin: true,
+        ws: true,
+      },
+      '/biji': {
+        target: 'http://localhost:5175',
+        changeOrigin: true,
+        ws: true,
+      },
+      '/ui': {
+        target: 'http://localhost:5176',
+        changeOrigin: true,
+        ws: true,
+      },
+      '/ocr': {
+        target: 'http://localhost:5174',
+        changeOrigin: true,
+      },
+    },
+  },
 })
