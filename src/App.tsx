@@ -82,6 +82,7 @@ function App() {
 
       <footer className="home-footer">
         <span>weimo.ink</span>
+        <span>v{__WEIMO_VERSION__}</span>
       </footer>
     </div>
   )

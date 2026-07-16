@@ -141,6 +141,10 @@
 
 .home-footer {
   padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   color: var(--color-text-subtle);
   border-top: 1px solid var(--color-border-divider);
   font-family: var(--font-mono);

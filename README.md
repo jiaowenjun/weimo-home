@@ -6,6 +6,7 @@ The root application directory for the Weimo frontend workspace.
 - Timu: `/timu/`
 - Biji: `/biji/`
 - Shared UI: `/ui/`
+- Footer version: injected at build time from the backend Cargo workspace version
 
 Run `pnpm dev`, `pnpm test`, or `pnpm build` from this directory.
 
