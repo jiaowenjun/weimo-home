@@ -3,6 +3,7 @@ import {
   Blocks,
   BookOpenText,
   NotebookPen,
+  ScanText,
   type LucideIcon,
 } from 'lucide-react'
 import './App.css'
@@ -11,7 +12,7 @@ type ApplicationDestination = {
   name: string
   label: string
   href: string
-  tone: 'timu' | 'biji' | 'ui'
+  tone: 'timu' | 'biji' | 'ui' | 'ocr-dashboard'
   icon: LucideIcon
 }
 
@@ -36,6 +37,13 @@ const destinations: ApplicationDestination[] = [
     href: '/ui/',
     tone: 'ui',
     icon: Blocks,
+  },
+  {
+    name: 'OCR Dashboard',
+    label: '图片控制台',
+    href: '/ocr-dashboard/',
+    tone: 'ocr-dashboard',
+    icon: ScanText,
   },
 ]
 

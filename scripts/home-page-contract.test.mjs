@@ -16,6 +16,7 @@ for (const destination of [
   { name: 'Timu', href: '/timu/' },
   { name: 'Biji', href: '/biji/' },
   { name: 'UI', href: '/ui/' },
+  { name: 'OCR Dashboard', href: '/ocr-dashboard/' },
 ]) {
   assert.match(app, new RegExp(`name: '${destination.name}'`))
   assert.match(app, new RegExp(`href: '${destination.href}'`))

@@ -87,6 +87,11 @@
   --application-accent-surface: #e1e9f5;
 }
 
+.application-link--ocr-dashboard {
+  --application-accent: #8a5a18;
+  --application-accent-surface: #f3ead7;
+}
+
 .application-link__icon {
   width: 48px;
   height: 48px;
@@ -166,6 +171,11 @@
 .dark .application-link--ui {
   --application-accent: #9dbbe6;
   --application-accent-surface: #1c2c43;
+}
+
+.dark .application-link--ocr-dashboard {
+  --application-accent: #e8c477;
+  --application-accent-surface: #3a2f1d;
 }
 
 @media (max-width: 760px) {
