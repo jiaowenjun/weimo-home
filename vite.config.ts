@@ -14,7 +14,7 @@ type CargoMetadata = {
 
 function readWeimoVersion() {
   const manifestPath = fileURLToPath(
-    new URL('../../backend/Cargo.toml', import.meta.url),
+    new URL('../../../Cargo.toml', import.meta.url),
   )
   const metadata = JSON.parse(
     execFileSync(

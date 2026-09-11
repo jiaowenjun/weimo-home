@@ -7,14 +7,26 @@ async function read(relativePath) {
 
 const configs = [
   { name: 'home', port: 5173, source: await read('../vite.config.ts') },
-  { name: 'timu', port: 5174, source: await read('../../timu/vite.config.ts') },
+  {
+    name: 'timu',
+    port: 5174,
+    source: await read('../../../../timu/frontend/web/vite.config.ts'),
+  },
   {
     name: 'biji',
     port: 5175,
-    source: await read('../../biji/biji-react/vite.config.ts'),
+    source: await read('../../../../biji/frontend/web/vite.config.ts'),
   },
-  { name: 'ui', port: 5176, source: await read('../../ui/vite.config.ts') },
-  { name: 'ocr-dashboard', port: 5177, source: await read('../../ocr-dashboard/vite.config.ts') },
+  {
+    name: 'ui',
+    port: 5176,
+    source: await read('../../../../shared/frontend/ui/vite.config.ts'),
+  },
+  {
+    name: 'ocr-dashboard',
+    port: 5177,
+    source: await read('../../../../ocr/frontend/web/vite.config.ts'),
+  },
 ]
 
 for (const config of configs) {
@@ -31,8 +43,8 @@ for (const config of configs) {
 }
 
 const homeConfig = configs[0].source
-const timuAuthApi = await read('../../timu/src/features/auth/auth-api.ts')
-const bijiAuthApi = await read('../../biji/biji-react/src/features/auth/auth-api.ts')
+const timuAuthApi = await read('../../../../timu/frontend/web/src/features/auth/auth-api.ts')
+const bijiAuthApi = await read('../../../../biji/frontend/web/src/features/auth/auth-api.ts')
 
 assert.match(homeConfig, /proxy: \{/)
 
