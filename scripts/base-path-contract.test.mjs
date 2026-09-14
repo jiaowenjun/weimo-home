@@ -15,14 +15,14 @@ const applications = [
   {
     name: 'timu',
     base: '/timu/',
-    config: await read('../../../../timu/frontend/web/vite.config.ts'),
-    html: await read('../../../../timu/frontend/web/index.html'),
+    config: await read('../../../../weimo-timu/frontend/web/vite.config.ts'),
+    html: await read('../../../../weimo-timu/frontend/web/index.html'),
   },
   {
     name: 'biji',
     base: '/biji/',
-    config: await read('../../../../biji/frontend/web/vite.config.ts'),
-    html: await read('../../../../biji/frontend/web/index.html'),
+    config: await read('../../../../weimo-biji/frontend/web/vite.config.ts'),
+    html: await read('../../../../weimo-biji/frontend/web/index.html'),
   },
 ]
 

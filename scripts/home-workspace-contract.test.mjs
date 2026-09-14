@@ -8,7 +8,7 @@ const workspaceManifest = await readFile(
 
 assert.match(
   workspaceManifest,
-  /^\s+- ["']home\/frontend\/web["']$/m,
+  /^\s+- ["']weimo-home\/frontend\/web["']$/m,
   'repository workspace must include the home application',
 )
 
