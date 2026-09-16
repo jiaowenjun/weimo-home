@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import 'ui/styles/tokens.css';
+@import 'weimo-ui/styles/tokens.css';
 
 * {
   box-sizing: border-box;

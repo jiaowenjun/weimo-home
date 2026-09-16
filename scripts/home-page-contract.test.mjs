@@ -33,11 +33,11 @@ assert.match(
 )
 assert.match(
   css,
-  /^@import 'tailwindcss';\n@import 'ui\/styles\/tokens\.css';/,
+  /^@import 'tailwindcss';\n@import 'weimo-ui\/styles\/tokens\.css';/,
 )
 assert.match(html, /<title>Weimo<\/title>/)
 assert.match(html, /document\.documentElement\.classList\.add\('dark'\)/)
-assert.equal(packageJson.dependencies.ui, 'workspace:*')
+assert.equal(packageJson.dependencies['weimo-ui'], 'link:../../../weimo-ui')
 assert.ok(packageJson.dependencies['lucide-react'])
 assert.ok(packageJson.devDependencies['@tailwindcss/vite'])
 assert.ok(packageJson.devDependencies.tailwindcss)
