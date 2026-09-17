@@ -14,7 +14,7 @@
     "lucide-react": "^1.24.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "weimo-ui": "link:../../../weimo-ui"
+    "weimo-ui": "github:jiaowenjun/weimo-ui#18e6da6b4ab1ef3eb83cb8273712cf7b3d8c566b"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

@@ -15,7 +15,7 @@ const packageJson = JSON.parse(await read('../package.json'))
 for (const destination of [
   { name: 'Timu', href: '/timu/' },
   { name: 'Biji', href: '/biji/' },
-  { name: 'UI', href: '/ui/' },
+  { name: 'UI', href: 'https://jiaowenjun.github.io/weimo-ui/' },
   { name: 'OCR Dashboard', href: '/ocr-dashboard/' },
 ]) {
   assert.match(app, new RegExp(`name: '${destination.name}'`))
@@ -37,7 +37,10 @@ assert.match(
 )
 assert.match(html, /<title>Weimo<\/title>/)
 assert.match(html, /document\.documentElement\.classList\.add\('dark'\)/)
-assert.equal(packageJson.dependencies['weimo-ui'], 'link:../../../weimo-ui')
+assert.equal(
+  packageJson.dependencies['weimo-ui'],
+  'github:jiaowenjun/weimo-ui#18e6da6b4ab1ef3eb83cb8273712cf7b3d8c566b',
+)
 assert.ok(packageJson.dependencies['lucide-react'])
 assert.ok(packageJson.devDependencies['@tailwindcss/vite'])
 assert.ok(packageJson.devDependencies.tailwindcss)

@@ -18,11 +18,6 @@ const configs = [
     source: await read('../../../../weimo-biji/frontend/web/vite.config.ts'),
   },
   {
-    name: 'ui',
-    port: 5176,
-    source: await read('../../../../weimo-ui/vite.config.ts'),
-  },
-  {
     name: 'ocr-dashboard',
     port: 5177,
     source: await read('../../../../weimo-ocr/frontend/web/vite.config.ts'),
@@ -51,7 +46,6 @@ assert.match(homeConfig, /proxy: \{/)
 for (const [route, target] of [
   ['/timu', 'http://localhost:5174'],
   ['/biji', 'http://localhost:5175'],
-  ['/ui', 'http://localhost:5176'],
   ['/ocr-dashboard', 'http://localhost:5177'],
 ]) {
   assert.match(homeConfig, new RegExp(`'${route}': \\{`))
@@ -63,12 +57,12 @@ assert.match(homeConfig, /'\/ocr': \{[\s\S]*?target: 'http:\/\/localhost:8010'/)
 
 assert.equal(
   homeConfig.match(/changeOrigin: true,/g)?.length,
-  5,
+  4,
   'each Home route proxy must preserve a valid target origin',
 )
 assert.equal(
   homeConfig.match(/ws: true,/g)?.length,
-  4,
+  3,
   'each Home application proxy must forward Vite HMR websockets',
 )
 

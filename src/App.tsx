@@ -34,7 +34,7 @@ const destinations: ApplicationDestination[] = [
   {
     name: 'UI',
     label: '组件',
-    href: '/ui/',
+    href: 'https://jiaowenjun.github.io/weimo-ui/',
     tone: 'ui',
     icon: Blocks,
   },

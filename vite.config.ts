@@ -70,11 +70,6 @@ export default defineConfig({
         changeOrigin: true,
         ws: true,
       },
-      '/ui': {
-        target: 'http://localhost:5176',
-        changeOrigin: true,
-        ws: true,
-      },
       '/ocr-dashboard': {
         target: 'http://localhost:5177',
         changeOrigin: true,
