@@ -14,10 +14,8 @@ assert.equal(
   'home packageManager must match the repository workspace packageManager',
 )
 
-assert.equal(
-  packageJson.dependencies['weimo-ui'],
-  'github:jiaowenjun/weimo-ui#18e6da6b4ab1ef3eb83cb8273712cf7b3d8c566b',
-  'home must consume the reviewed immutable weimo-ui commit.',
-)
+assert.equal(packageJson.dependencies['weimo-ui-template'], '0.4.9')
+assert.equal(packageJson.dependencies['weimo-ui-core'], '0.4.0')
+assert.equal(packageJson.dependencies['@base-ui/react'], '1.9.0')
 
 console.log('home package manager contract passed')

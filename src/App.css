@@ -1,38 +1,20 @@
-.home-shell {
-  width: min(100%, 1080px);
-  min-height: 100svh;
-  margin: 0 auto;
-  padding: 32px 40px 24px;
-  display: flex;
-  flex-direction: column;
+.home-brand {
+  min-height: var(--size-topbar-button);
+  gap: 6px;
+  padding-inline: 10px 14px;
 }
 
-.home-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(220px, 0.8fr) minmax(420px, 1.2fr);
-  align-items: center;
-  gap: 80px;
-  padding-block: 64px;
+.home-brand__mark {
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  mask: url('/favicon.svg') center / contain no-repeat;
 }
 
-.home-heading h1 {
-  margin: 0;
-  color: var(--color-text-primary);
-  font-size: 64px;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.home-heading p {
-  margin: 18px 0 0;
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
-  letter-spacing: 0;
-  text-transform: uppercase;
+.home-content {
+  max-width: var(--size-content-max-width);
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
 .application-list {
@@ -145,13 +127,11 @@
 }
 
 .home-footer {
-  padding-top: 20px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 24px;
   color: var(--color-text-subtle);
-  border-top: 1px solid var(--color-border-divider);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   line-height: 1.4;
@@ -179,21 +159,6 @@
 }
 
 @media (max-width: 760px) {
-  .home-shell {
-    padding: 24px 20px 20px;
-  }
-
-  .home-main {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 48px;
-    padding-block: 48px;
-  }
-
-  .home-heading h1 {
-    font-size: 48px;
-  }
-
   .application-link {
     min-height: 88px;
     padding-inline: 8px;
@@ -208,6 +173,13 @@
 
   .application-link code {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .application-link__identity {
+    flex-direction: column;
+    gap: 4px;
   }
 }
 

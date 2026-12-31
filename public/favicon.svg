@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>维摩客 · 双菱</title>
+  <style>
+    svg { fill: #181818; }
+    @media (prefers-color-scheme: dark) { svg { fill: #f7f6f3; } }
+  </style>
+  <path d="M16.64 116A112 112 0 0 1 239.36 116L176 52.64L128 100.64L80 52.64Z
+           M48 128L80 96L112 128L80 160ZM144 128L176 96L208 128L176 160Z
+           M16.64 140A112 112 0 0 0 239.36 140L176 203.36L128 155.36L80 203.36Z"/>
+</svg>

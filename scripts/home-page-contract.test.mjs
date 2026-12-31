@@ -9,6 +9,7 @@ const app = await read('../src/App.tsx')
 const appCss = await read('../src/App.css')
 const css = await read('../src/index.css')
 const html = await read('../index.html')
+const favicon = await read('../public/favicon.svg')
 const viteConfig = await read('../vite.config.ts')
 const packageJson = JSON.parse(await read('../package.json'))
 
@@ -22,7 +23,18 @@ for (const destination of [
   assert.match(app, new RegExp(`href: '${destination.href}'`))
 }
 
-assert.match(app, /aria-label="Weimo applications"/)
+assert.match(app, /from 'weimo-ui-template\/components\/mini-site-template'/)
+assert.match(app, /<MiniSiteTemplate\s/)
+assert.match(app, /siteName="维摩客"/)
+assert.match(app, /topBarLeading=\{[^}]*home-brand__mark[^}]*维摩客/)
+assert.match(appCss, /mask: url\('\/favicon\.svg'\)/)
+assert.match(favicon, /<title>维摩客/)
+assert.match(app, /topBarActions=\{<GitHubLink \/>\}/)
+assert.match(app, /href="https:\/\/github\.com\/jiaowenjun\/weimo-home"/)
+assert.match(app, /aria-label="[^"]*GitHub[^"]*"/)
+assert.match(app, /headline="宽大，雅静，尊严"/)
+assert.match(app, /subheadline="AI时代，需要不让人感官过载的软件"/)
+assert.match(app, /aria-label="维摩客应用"/)
 assert.match(app, /from 'lucide-react'/)
 assert.match(app, /v\{__WEIMO_VERSION__\}/)
 assert.doesNotMatch(app, /v0\.\d+\.\d+/)
@@ -33,14 +45,10 @@ assert.match(
 )
 assert.match(
   css,
-  /^@import 'tailwindcss';\n@import 'weimo-ui\/styles\/tokens\.css';/,
+  /^@import 'tailwindcss';\n@import 'weimo-ui-template\/styles\/base\.css';/,
 )
-assert.match(html, /<title>Weimo<\/title>/)
+assert.match(html, /<title>维摩客<\/title>/)
 assert.match(html, /document\.documentElement\.classList\.add\('dark'\)/)
-assert.equal(
-  packageJson.dependencies['weimo-ui'],
-  'github:jiaowenjun/weimo-ui#18e6da6b4ab1ef3eb83cb8273712cf7b3d8c566b',
-)
 assert.ok(packageJson.dependencies['lucide-react'])
 assert.ok(packageJson.devDependencies['@tailwindcss/vite'])
 assert.ok(packageJson.devDependencies.tailwindcss)
