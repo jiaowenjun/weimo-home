@@ -13,15 +13,14 @@ const favicon = await read('../public/favicon.svg')
 const viteConfig = await read('../vite.config.ts')
 const packageJson = JSON.parse(await read('../package.json'))
 
-for (const destination of [
-  { name: 'Timu', href: '/timu/' },
-  { name: 'Biji', href: '/biji/' },
-  { name: 'UI', href: 'https://jiaowenjun.github.io/weimo-ui/' },
-  { name: 'OCR Dashboard', href: '/ocr-dashboard/' },
-]) {
-  assert.match(app, new RegExp(`name: '${destination.name}'`))
-  assert.match(app, new RegExp(`href: '${destination.href}'`))
-}
+assert.deepEqual(
+  Array.from(app.matchAll(/href: '([^']+)'/g), (match) => match[1]),
+  ['https://weimo.ink/douban', 'https://weimo.ink/kxzd-dataset'],
+)
+
+assert.match(app, /icon: 'douban'/)
+assert.match(appCss, /^\.application-link__icon--douban\s*\{[^}]*douban\.svg/m)
+assert.match(appCss, /^html\.dark \.application-link__icon--douban\s*\{[^}]*douban-white\.svg/m)
 
 assert.match(app, /from 'weimo-ui-template\/components\/mini-site-template'/)
 assert.match(app, /<MiniSiteTemplate\s/)
@@ -33,7 +32,7 @@ assert.match(app, /topBarActions=\{<GitHubLink \/>\}/)
 assert.match(app, /href="https:\/\/github\.com\/jiaowenjun\/weimo-home"/)
 assert.match(app, /aria-label="[^"]*GitHub[^"]*"/)
 assert.match(app, /headline="宽大，雅静，尊严"/)
-assert.match(app, /subheadline="AI时代，需要不让人感官过载的软件"/)
+assert.match(app, /subheadline="维摩客，让 App 不再感官过载。"/)
 assert.match(app, /aria-label="维摩客应用"/)
 assert.match(app, /from 'lucide-react'/)
 assert.match(app, /v\{__WEIMO_VERSION__\}/)

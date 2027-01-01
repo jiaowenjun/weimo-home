@@ -1,12 +1,4 @@
-import {
-  ArrowUpRight,
-  Blocks,
-  BookOpenText,
-  NotebookPen,
-  ScanText,
-  type LucideIcon,
-} from 'lucide-react'
-import { FrostedLabel } from 'weimo-ui-core/components/frosted-label'
+import { ArrowUpRight } from 'lucide-react'
 import {
   getFrostedSurfaceClassName,
   useFrostedSurfaceBackgroundToneRef,
@@ -18,59 +10,32 @@ import { GitHubIcon } from './GitHubIcon'
 import './App.css'
 
 type ApplicationDestination = {
-  name: string
   label: string
   href: string
-  tone: 'timu' | 'biji' | 'ui' | 'ocr-dashboard'
-  icon: LucideIcon
+  icon: 'douban' | 'kxzd-dataset'
 }
 
 const destinations: ApplicationDestination[] = [
   {
-    name: 'Timu',
-    label: '题目',
-    href: '/timu/',
-    tone: 'timu',
-    icon: BookOpenText,
+    label: '微墨·豆瓣',
+    href: 'https://weimo.ink/douban',
+    icon: 'douban',
   },
   {
-    name: 'Biji',
-    label: '笔记',
-    href: '/biji/',
-    tone: 'biji',
-    icon: NotebookPen,
-  },
-  {
-    name: 'UI',
-    label: '组件',
-    href: 'https://jiaowenjun.github.io/weimo-ui/',
-    tone: 'ui',
-    icon: Blocks,
-  },
-  {
-    name: 'OCR Dashboard',
-    label: '图片控制台',
-    href: '/ocr-dashboard/',
-    tone: 'ocr-dashboard',
-    icon: ScanText,
+    label: '康熙字典版面数据集',
+    href: 'https://weimo.ink/kxzd-dataset',
+    icon: 'kxzd-dataset',
   },
 ]
 
 function ApplicationLink({ destination }: { destination: ApplicationDestination }) {
-  const Icon = destination.icon
-
   return (
-    <a
-      className={`application-link application-link--${destination.tone}`}
-      href={destination.href}
-    >
-      <span className="application-link__icon" aria-hidden="true">
-        <Icon strokeWidth={1.8} />
-      </span>
-      <span className="application-link__identity">
-        <strong>{destination.name}</strong>
-        <span>{destination.label}</span>
-      </span>
+    <a className="application-link" href={destination.href}>
+      <span
+        className={`application-link__icon application-link__icon--${destination.icon}`}
+        aria-hidden="true"
+      />
+      <strong className="application-link__title">{destination.label}</strong>
       <code>{destination.href}</code>
       <ArrowUpRight
         className="application-link__arrow"
@@ -110,14 +75,14 @@ function App() {
     <MiniSiteTemplate
       siteName="维摩客"
       topBarLeading={
-        <FrostedLabel className="home-brand" size="lg">
+        <span className="home-brand">
           <span className="home-brand__mark" aria-hidden="true" />
           维摩客
-        </FrostedLabel>
+        </span>
       }
       topBarActions={<GitHubLink />}
       headline="宽大，雅静，尊严"
-      subheadline="AI时代，需要不让人感官过载的软件"
+      subheadline="维摩客，让 App 不再感官过载。"
       contentClassName="home-content"
     >
       <nav className="application-list" aria-label="维摩客应用">

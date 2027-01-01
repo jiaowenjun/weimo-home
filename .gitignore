@@ -26,6 +26,9 @@ dist-ssr
 *.png
 *.svg
 !public/favicon.svg
+!src/assets/douban.svg
+!src/assets/douban-white.svg
+!src/assets/kxzd-dataset.png
 
 ._*
 .env

@@ -1,7 +1,14 @@
 .home-brand {
+  display: inline-flex;
+  align-items: center;
   min-height: var(--size-topbar-button);
   gap: 6px;
   padding-inline: 10px 14px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .home-brand__mark {
@@ -22,9 +29,6 @@
 }
 
 .application-link {
-  --application-accent: var(--color-text-primary);
-  --application-accent-surface: var(--color-bg-raised);
-
   min-height: 96px;
   padding: 18px 16px;
   display: grid;
@@ -54,57 +58,29 @@
   outline-offset: -2px;
 }
 
-.application-link--timu {
-  --application-accent: #a84132;
-  --application-accent-surface: #f6e5e1;
-}
-
-.application-link--biji {
-  --application-accent: #236b55;
-  --application-accent-surface: #dfeee8;
-}
-
-.application-link--ui {
-  --application-accent: #315f9c;
-  --application-accent-surface: #e1e9f5;
-}
-
-.application-link--ocr-dashboard {
-  --application-accent: #8a5a18;
-  --application-accent-surface: #f3ead7;
-}
-
 .application-link__icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  color: var(--application-accent);
-  background: var(--application-accent-surface);
+  width: 100%;
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
   border-radius: var(--radius-sm);
 }
 
-.application-link__icon svg {
-  width: 23px;
-  height: 23px;
+.application-link__icon--douban {
+  background-image: url('./assets/douban.svg');
 }
 
-.application-link__identity {
+html.dark .application-link__icon--douban {
+  background-image: url('./assets/douban-white.svg');
+}
+
+.application-link__icon--kxzd-dataset {
+  background-image: url('./assets/kxzd-dataset.png');
+}
+
+.application-link__title {
   min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.application-link__identity strong {
   font-size: var(--font-size-xl);
   font-weight: 650;
-  line-height: 1.3;
-}
-
-.application-link__identity span {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
   line-height: 1.3;
 }
 
@@ -138,26 +114,6 @@
   letter-spacing: 0;
 }
 
-.dark .application-link--timu {
-  --application-accent: #f0a093;
-  --application-accent-surface: #3a211e;
-}
-
-.dark .application-link--biji {
-  --application-accent: #84cbb5;
-  --application-accent-surface: #17342b;
-}
-
-.dark .application-link--ui {
-  --application-accent: #9dbbe6;
-  --application-accent-surface: #1c2c43;
-}
-
-.dark .application-link--ocr-dashboard {
-  --application-accent: #e8c477;
-  --application-accent-surface: #3a2f1d;
-}
-
 @media (max-width: 760px) {
   .application-link {
     min-height: 88px;
@@ -166,20 +122,8 @@
     gap: 14px;
   }
 
-  .application-link__icon {
-    width: 44px;
-    height: 44px;
-  }
-
   .application-link code {
     display: none;
-  }
-}
-
-@media (max-width: 400px) {
-  .application-link__identity {
-    flex-direction: column;
-    gap: 4px;
   }
 }
 
