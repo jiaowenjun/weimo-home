@@ -26,3 +26,8 @@ dist-ssr
 *.png
 *.svg
 !public/favicon.svg
+
+._*
+.env
+.env.*
+!.env.example

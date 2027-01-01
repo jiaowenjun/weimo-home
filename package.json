@@ -1,13 +1,13 @@
 {
-  "name": "home",
+  "name": "weimo-home",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.2.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node scripts/home-workspace-contract.test.mjs && node scripts/base-path-contract.test.mjs && node scripts/home-dev-navigation-contract.test.mjs && node scripts/package-manager-contract.test.mjs && node scripts/home-page-contract.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
