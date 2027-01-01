@@ -4,5 +4,7 @@
     svg { fill: #181818; }
     @media (prefers-color-scheme: dark) { svg { fill: #f7f6f3; } }
   </style>
-  <path d="M0 128L64 64L128 128L64 192ZM128 128L192 64L256 128L192 192Z"/>
+  <path fill-rule="evenodd" d="M0 128L72 56L128 112L184 56L256 128L184 200L128 144L72 200Z
+    M32 128L72 88L112 128L72 168Z
+    M144 128L184 88L224 128L184 168Z"/>
 </svg>
