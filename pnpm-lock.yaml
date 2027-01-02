@@ -23,9 +23,6 @@ importers:
       weimo-ui-core:
         specifier: 0.4.0
         version: 0.4.0(@base-ui/react@1.9.0(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      weimo-ui-template:
-        specifier: 0.4.9
-        version: 0.4.9(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(weimo-ui-core@0.4.0(@base-ui/react@1.9.0(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
     devDependencies:
       '@babel/core':
         specifier: ^7.29.7
@@ -919,13 +916,6 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  weimo-ui-template@0.4.9:
-    resolution: {integrity: sha512-h56qDn/XZG1FI374gb0jJW9NyUM3x8wVmWc1s1aJ8IJTsuoI7Bh1eOwQVbnvFQnjEGMDjo47FiWxIzpvg43MZA==}
-    peerDependencies:
-      react: ^19.0.0
-      react-dom: ^19.0.0
-      weimo-ui-core: ~0.4.0
-
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
 
@@ -1596,15 +1586,6 @@ snapshots:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
       tailwind-merge: 3.7.0
-    transitivePeerDependencies:
-      - '@types/react'
-
-  weimo-ui-template@0.4.9(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(weimo-ui-core@0.4.0(@base-ui/react@1.9.0(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)):
-    dependencies:
-      lucide-react: 1.97.0(@types/react@19.2.17)(react@19.2.7)
-      react: 19.2.7
-      react-dom: 19.2.7(react@19.2.7)
-      weimo-ui-core: 0.4.0(@base-ui/react@1.9.0(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
     transitivePeerDependencies:
       - '@types/react'
 

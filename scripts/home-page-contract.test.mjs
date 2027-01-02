@@ -22,8 +22,12 @@ assert.match(app, /icon: 'douban'/)
 assert.match(appCss, /^\.application-link__icon--douban\s*\{[^}]*douban\.svg/m)
 assert.match(appCss, /^html\.dark \.application-link__icon--douban\s*\{[^}]*douban-white\.svg/m)
 
-assert.match(app, /from 'weimo-ui-template\/components\/mini-site-template'/)
-assert.match(app, /<MiniSiteTemplate\s/)
+assert.match(app, /from '@\/components\/weimo\/mini-site'/)
+assert.doesNotMatch(app, /weimo-ui-template|weimo\/_internal/)
+assert.match(app, /theme=\{theme\}/)
+assert.match(app, /onThemeChange=\{setTheme\}/)
+assert.match(app, /document\.documentElement\.classList\.toggle\(/)
+assert.match(app, /<MiniSite\s/)
 assert.match(app, /siteName="维摩客"/)
 assert.match(app, /topBarLeading=\{[^}]*home-brand__mark[^}]*维摩客/)
 assert.match(appCss, /mask: url\('\/favicon\.svg'\)/)
@@ -42,10 +46,10 @@ assert.match(
   appCss,
   /\.home-footer\s*\{[^}]*display:\s*flex;[^}]*justify-content:\s*space-between;[^}]*flex-wrap:\s*wrap;/s,
 )
-assert.match(
-  css,
-  /^@import 'tailwindcss';\n@import 'weimo-ui-template\/styles\/base\.css';/,
-)
+assert.match(css, /^@import 'tailwindcss';/)
+assert.doesNotMatch(css, /weimo-ui-template/)
+assert.match(css, /color-scheme: light;/)
+assert.match(css, /html\.dark\s*\{[^}]*color-scheme: dark;/)
 assert.match(html, /<title>维摩客<\/title>/)
 assert.match(html, /document\.documentElement\.classList\.add\('dark'\)/)
 assert.ok(packageJson.dependencies['lucide-react'])

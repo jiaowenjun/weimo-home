@@ -1,8 +1,9 @@
 @import 'tailwindcss';
-@import 'weimo-ui-template/styles/base.css';
 
 html {
   color-scheme: light;
+  background: light-dark(hsl(40 16% 96%), hsl(0 0% 7%));
+  scroll-behavior: smooth;
 }
 
 html.dark {

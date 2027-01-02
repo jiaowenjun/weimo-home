@@ -6,7 +6,10 @@ const packageJson = JSON.parse(
 )
 
 assert.match(packageJson.packageManager, /^pnpm@11\.9\.0\+/)
-assert.equal(packageJson.dependencies['weimo-ui-template'], '0.4.9')
+assert.ok(!('weimo-ui-template' in packageJson.dependencies))
+const registry = JSON.parse(await readFile(new URL('../components.json', import.meta.url), 'utf8'))
+assert.equal(registry.registries['@weimo'], 'https://weimo.ink/one/r/0.1.0/{name}.json')
+assert.equal(registry.aliases.components, '@/components')
 assert.equal(packageJson.dependencies['weimo-ui-core'], '0.4.0')
 assert.equal(packageJson.dependencies['@base-ui/react'], '1.9.0')
 

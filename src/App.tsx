@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import {
   getFrostedSurfaceClassName,
@@ -5,7 +6,8 @@ import {
 } from 'weimo-ui-core/components/frosted-surface'
 import { getIconButtonClassName } from 'weimo-ui-core/components/icon-button-model'
 import 'weimo-ui-core/styles/icon-button.css'
-import { MiniSiteTemplate } from 'weimo-ui-template/components/mini-site-template'
+import 'weimo-ui-core/styles/tokens.css'
+import { MiniSite, type ThemeMode } from '@/components/weimo/mini-site'
 import { GitHubIcon } from './GitHubIcon'
 import './App.css'
 
@@ -71,8 +73,28 @@ function GitHubLink() {
 }
 
 function App() {
+  const [theme, setTheme] = useState<ThemeMode>('system')
+
+  // MiniSite scopes its theme to the page. Keep the startup background and
+  // the host's dark-mode artwork in sync when the system preference changes.
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => {
+      document.documentElement.classList.toggle(
+        'dark',
+        theme === 'system' ? query.matches : theme === 'dark',
+      )
+    }
+    sync()
+    if (theme !== 'system') return
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [theme])
+
   return (
-    <MiniSiteTemplate
+    <MiniSite
+      theme={theme}
+      onThemeChange={setTheme}
       siteName="维摩客"
       topBarLeading={
         <span className="home-brand">
@@ -95,7 +117,7 @@ function App() {
         <span>weimo.ink</span>
         <span>v{__WEIMO_VERSION__}</span>
       </footer>
-    </MiniSiteTemplate>
+    </MiniSite>
   )
 }
 
