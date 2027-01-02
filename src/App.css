@@ -33,6 +33,78 @@
   mask: url('/favicon.svg') center / contain no-repeat;
 }
 
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid light-dark(transparent, #636363);
+  color: light-dark(rgb(15 23 42 / 90%), rgb(255 255 255 / 90%));
+  background: light-dark(#fff, #222);
+  box-shadow:
+    0 1px 2px light-dark(rgb(0 0 0 / 4%), transparent),
+    0 2px 8px light-dark(rgb(0 0 0 / 6%), transparent);
+  transition:
+    transform 150ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .github-link {
+    background: transparent;
+    backdrop-filter: blur(14px);
+  }
+}
+
+.github-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.github-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .github-link:hover::after {
+    opacity: 1;
+  }
+}
+
+.github-link:active::after {
+  opacity: 1;
+}
+
+.github-link:active {
+  transform: scale(1.05);
+}
+
+.github-link:focus-visible {
+  outline: 2px solid light-dark(#595959, #bfbfbf);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .github-link {
+    background: light-dark(#fff, #222);
+    backdrop-filter: none;
+  }
+}
+
 .application-list {
   border-block: 1px solid var(--home-line);
 }
@@ -138,6 +210,11 @@ html.dark .application-link__icon--douban {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .github-link,
+  .github-link::after {
+    transition-duration: 1ms;
+  }
+
   .application-link,
   .application-link__arrow {
     transition: none;

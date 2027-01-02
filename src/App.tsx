@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import {
-  getFrostedSurfaceClassName,
-  useFrostedSurfaceBackgroundToneRef,
-} from 'weimo-ui-core/components/frosted-surface'
-import { getIconButtonClassName } from 'weimo-ui-core/components/icon-button-model'
-import 'weimo-ui-core/styles/icon-button.css'
-import 'weimo-ui-core/styles/tokens.css'
 import { MiniSite, type ThemeMode } from '@/components/weimo/mini-site'
 import { GitHubIcon } from './GitHubIcon'
 import './App.css'
@@ -49,18 +42,9 @@ function ApplicationLink({ destination }: { destination: ApplicationDestination 
 }
 
 function GitHubLink() {
-  const { backgroundStyle, backgroundTone, setElementRef } =
-    useFrostedSurfaceBackgroundToneRef<HTMLAnchorElement>(true)
-
   return (
     <a
-      ref={setElementRef}
-      className={getFrostedSurfaceClassName(
-        getIconButtonClassName('glass'),
-        'frosted-surface--bordered',
-      )}
-      data-background-tone={backgroundTone ?? undefined}
-      style={backgroundStyle}
+      className="github-link"
       href="https://github.com/jiaowenjun/weimo-home"
       target="_blank"
       rel="noopener noreferrer"
